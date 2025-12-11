@@ -1,0 +1,161 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String?
+  email     String?  @unique
+  password  String?
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+enum Role {
+  KOOPA_SALES
+  ADMIN
+}
+
+enum SaleType {
+  DIRECT_PURCHASE  // Koopa compró el vehículo
+  COMMISSION       // Venta por comisión/consignación
+}
+
+enum SaleStatus {
+  DRAFT            // Borrador
+  PENDING          // Pendiente de documentación
+  COMPLETED        // Venta completada
+  CANCELLED        // Cancelada
+}
+
+enum PaymentMethod {
+  CASH             // Efectivo
+  BANK_TRANSFER    // Transferencia bancaria
+  FINANCING        // Financiamiento
+  MIXED            // Mixto
+}
+
+model QuotationParams {
+  id                           String   @id @default(uuid())
+  brand                        String   // Marca del vehículo
+  model                        String   // Modelo del vehículo
+
+  // Parámetros de depreciación
+  depreciationPerYear          Float    @default(0) // Depreciación anual (%)
+  depreciationPer100kKm        Float    @default(0) // Depreciación por cada 100k km (%)
+
+  // Ajustes por condición del vehículo
+  excellentConditionAdjustment Float    @default(0) // Ajuste si está excelente (%)
+  goodConditionAdjustment      Float    @default(0) // Ajuste si está bueno (%)
+  fairConditionAdjustment      Float    @default(0) // Ajuste si está regular (%)
+  poorConditionAdjustment      Float    @default(0) // Ajuste si está malo (%)
+
+  // Parámetros de ganancia y comisión
+  directPurchaseMargin         Float    @default(0) // Ganancia en compra directa (%)
+  commissionSaleRate           Float    @default(0) // Comisión en venta por consignación (%)
+
+  // Costos adicionales
+  reconditioningCost           Float    @default(0) // Costo de reacondicionamiento ($)
+
+  // Precio base de referencia (nuevo del concesionario)
+  basePrice                    Float?   // Precio base del vehículo nuevo ($)
+
+  // Metadatos
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+  createdBy                    String?  // ID del usuario que creó
+
+  @@unique([brand, model])
+  @@map("quotation_params")
+}
+
+model Sale {
+  id                String         @id @default(uuid())
+  saleNumber        String         @unique // Número de venta único (ej: VTA-2025-001)
+
+  // Tipo y estado de venta
+  saleType          SaleType
+  status            SaleStatus     @default(DRAFT)
+
+  // Información del vehículo
+  vehicleBrand      String
+  vehicleModel      String
+  vehicleYear       Int
+  vehiclePlate      String
+  vehicleMileage    Int
+  vehicleVin        String?        // VIN/Número de serie
+  vehicleColor      String?
+
+  // Información del vendedor original (dueño anterior)
+  sellerName        String
+  sellerDni         String
+  sellerPhone       String
+  sellerEmail       String?
+
+  // Información del comprador
+  buyerName         String
+  buyerDni          String
+  buyerPhone        String
+  buyerEmail        String?
+  buyerAddress      String?
+
+  // Precios y montos
+  purchasePrice     Float?         // Precio que Koopa pagó al vendedor (solo si es DIRECT_PURCHASE)
+  salePrice         Float          // Precio de venta final al comprador
+  commissionAmount  Float          @default(0) // Comisión de Koopa
+  commissionRate    Float          @default(0) // % de comisión
+
+  // Costos adicionales
+  reconditioningCost Float         @default(0)
+  otherCosts        Float          @default(0) // Transferencia, papeles, etc.
+
+  // Margen y rentabilidad
+  profitMargin      Float?         // Margen de ganancia ($)
+  profitPercentage  Float?         // Margen de ganancia (%)
+
+  // Método de pago
+  paymentMethod     PaymentMethod
+  downPayment       Float?         // Inicial/Adelanto
+  financingAmount   Float?         // Monto financiado
+  financingEntity   String?        // Entidad financiera
+
+  // Fechas importantes
+  purchaseDate      DateTime?      // Fecha en que Koopa compró el vehículo
+  saleDate          DateTime?      // Fecha de venta al comprador
+  deliveryDate      DateTime?      // Fecha de entrega
+
+  // Documentación
+  hasInvoice        Boolean        @default(false)
+  hasPurchaseContract Boolean      @default(false)
+  hasSaleContract   Boolean        @default(false)
+  hasTransferDocs   Boolean        @default(false)
+
+  // Observaciones y notas
+  notes             String?
+  internalNotes     String?        // Notas internas (no visibles para cliente)
+
+  // Tracking
+  createdBy         String?        // ID del usuario que creó
+  soldBy            String?        // ID del vendedor que cerró la venta
+
+  // Metadatos
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@map("sales")
+}
