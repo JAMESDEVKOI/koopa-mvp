@@ -21,7 +21,7 @@ export const RolesByRoutes = {
     roles: [Roles.ADMIN, Roles.KOOPA_SALES],
     methods: undefined,
   },
-  Sales: {
+  SalesAnalysis: {
     route: "/koopa/dashboard/sales-analysis",
     apiRoute: "",
     roles: [Roles.ADMIN, Roles.KOOPA_SALES],
@@ -82,10 +82,10 @@ export const navItemsForUser = (role: TRoles): NavItem[][] => [
     },
     {
       title: "Análisis de Ventas",
-      href: RolesByRoutes.Sales.route,
+      href: RolesByRoutes.SalesAnalysis.route,
       icon: "barChart",
       label: "sales",
-      roles: RolesByRoutes.Sales.roles,
+      roles: RolesByRoutes.SalesAnalysis.roles,
     },
     {
       title: "Precios Competencia",

@@ -1,24 +1,38 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/modules/core/ui/card';
-import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/modules/core/ui/chart';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/modules/core/ui/card";
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/modules/core/ui/chart";
 
-export const description = 'An interactive bar chart';
+export const description = "An interactive bar chart";
 
 const chartConfig = {
   views: {
-    label: 'Informacion guardada',
+    label: "Informacion guardada",
   },
   records: {
-    label: 'Records',
-    color: 'hsl(var(--chart-1))',
+    label: "Records",
+    color: "hsl(var(--chart-1))",
   },
 } satisfies ChartConfig;
 
-type BarGraph = { title: string; description: string; chartData: { date: string; records: number }[] };
+type BarGraph = {
+  title: string;
+  description: string;
+  chartData: { date: string; records: number }[];
+};
 
 export function BarGraph({ title, description, chartData }: BarGraph) {
   return (
@@ -31,7 +45,11 @@ export function BarGraph({ title, description, chartData }: BarGraph) {
       </CardHeader>
 
       <CardContent className="px-2 sm:p-6">
-        <ChartContainer config={chartConfig} className="aspect-auto h-[280px] w-full">
+        <ChartContainer
+          config={chartConfig}
+          className="aspect-auto h-[280px] w-full"
+        >
+          {/* @ts-ignore - Recharts types incompatible with React 19 */}
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -49,9 +67,9 @@ export function BarGraph({ title, description, chartData }: BarGraph) {
               minTickGap={32}
               tickFormatter={(value) => {
                 const date = new Date(value);
-                return date.toLocaleDateString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
+                return date.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
                 });
               }}
             />
@@ -61,10 +79,10 @@ export function BarGraph({ title, description, chartData }: BarGraph) {
                   className="w-[150px]"
                   nameKey="views"
                   labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
+                    return new Date(value).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
                     });
                   }}
                 />

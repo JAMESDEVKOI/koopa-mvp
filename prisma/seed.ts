@@ -1,9 +1,15 @@
-import { PrismaClient, Role } from "@prisma/client";
+import {
+  PaymentMethod,
+  PrismaClient,
+  Role,
+  SaleStatus,
+  SaleType,
+} from "@prisma/client";
 
-import { usersSeeder } from "./seeders/users";
+import { hash } from "bcryptjs";
 import { quotationParamsSeeder } from "./seeders/quotation-params";
 import { salesSeeder } from "./seeders/sales";
-import { hash } from "bcryptjs";
+import { usersSeeder } from "./seeders/users";
 
 const prisma = new PrismaClient();
 
@@ -33,8 +39,8 @@ async function main() {
       where: {
         brand_model: {
           brand: param.brand,
-          model: param.model
-        }
+          model: param.model,
+        },
       },
       update: param,
       create: param,
@@ -47,8 +53,18 @@ async function main() {
   for (const sale of salesSeeder) {
     await prisma.sale.upsert({
       where: { saleNumber: sale.saleNumber },
-      update: sale,
-      create: sale,
+      update: {
+        ...sale,
+        saleType: sale.saleType as SaleType,
+        status: sale.status as SaleStatus,
+        paymentMethod: sale.paymentMethod as PaymentMethod,
+      },
+      create: {
+        ...sale,
+        saleType: sale.saleType as SaleType,
+        status: sale.status as SaleStatus,
+        paymentMethod: sale.paymentMethod as PaymentMethod,
+      },
     });
   }
   console.log(`✓ Seeded ${salesSeeder.length} sales`);

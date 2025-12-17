@@ -44,6 +44,7 @@ export function AreaGraph() {
           config={chartConfig}
           className="aspect-auto h-[310px] w-full"
         >
+          {/* @ts-ignore - Recharts types incompatible with React 19 */}
           <AreaChart
             accessibilityLayer
             data={chartDataArea}
