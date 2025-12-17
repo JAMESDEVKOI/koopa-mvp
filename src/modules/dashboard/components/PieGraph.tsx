@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { TrendingUp } from "lucide-react"
-import { Label, Pie, PieChart } from "recharts"
+import { TrendingUp } from "lucide-react";
+import * as React from "react";
+import { Label, Pie, PieChart } from "recharts";
 
 import {
   Card,
@@ -11,14 +11,14 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/modules/core/ui/card"
+} from "@/modules/core/ui/card";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/modules/core/ui/chart"
-import { chartDataPie } from "../constants"
+} from "@/modules/core/ui/chart";
+import { chartDataPie } from "../constants";
 
 const chartConfig = {
   visitors: {
@@ -44,12 +44,12 @@ const chartConfig = {
     label: "Other",
     color: "hsl(var(--chart-5))",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function PieGraph() {
   const totalVisitors = React.useMemo(() => {
-    return chartDataPie.reduce((acc, curr) => acc + curr.visitors, 0)
-  }, [])
+    return chartDataPie.reduce((acc, curr) => acc + curr.visitors, 0);
+  }, []);
 
   return (
     <Card className="flex flex-col">
@@ -62,6 +62,7 @@ export function PieGraph() {
           config={chartConfig}
           className="mx-auto aspect-square max-h-[360px]"
         >
+          {/* @ts-ignore - Recharts types incompatible with React 19 */}
           <PieChart>
             <ChartTooltip
               cursor={false}
@@ -99,7 +100,7 @@ export function PieGraph() {
                           Visitors
                         </tspan>
                       </text>
-                    )
+                    );
                   }
                 }}
               />
@@ -116,5 +117,5 @@ export function PieGraph() {
         </div>
       </CardFooter>
     </Card>
-  )
+  );
 }

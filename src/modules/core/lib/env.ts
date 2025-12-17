@@ -1,11 +1,11 @@
 const AUTH_CONFIG = {
-  JWT_SECRET: process.env.SECRET ?? "",
-  JWT_AUDIENCE: process.env.NEXT_JWT_AUDIENCE ?? "urn:example:issuer",
-  JWT_ISSUER: process.env.NEXT_JWT_ISSUER ?? "urn:example:audience",
-  JWT_TOKEN_EXPIRATION: Number(process.env.NEXT_JWT_TOKEN_EXPIRATION ?? 24),
-}
+  JWT_SECRET: process.env.JWT_SECRET ?? "",
+  JWT_AUDIENCE: process.env.JWT_AUDIENCE ?? "koopa-users",
+  JWT_ISSUER: process.env.JWT_ISSUER ?? "koopa-mvp",
+  JWT_TOKEN_EXPIRATION: Number(process.env.JWT_TOKEN_EXPIRATION ?? 168),
+};
 
 export const Env = {
   API_URL: process.env.NEXT_PUBLIC_API_URL,
   ...AUTH_CONFIG,
-}
+};

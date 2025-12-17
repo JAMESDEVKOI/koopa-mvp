@@ -1,19 +1,19 @@
-"use server"
+"use server";
 
-import { TSession } from "@/modules/core/types"
-import { cookies } from "next/headers"
+import { TSession } from "@/modules/core/types";
+import { cookies } from "next/headers";
 
 export async function saveUserInfoCookiesServerAction({
   user,
   token,
 }: TSession) {
-  const cookieStore = await cookies()
+  const cookieStore = await cookies();
 
   cookieStore.set(
     "user",
     JSON.stringify({
       user,
     })
-  )
-  cookieStore.set("token", token)
+  );
+  cookieStore.set("token", token);
 }
