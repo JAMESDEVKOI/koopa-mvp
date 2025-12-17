@@ -1,26 +1,26 @@
-"use client"
-import PageContainer from "@/modules/core/layout/page-container"
-import { removeUserInfoCookiesServerAction } from "@/modules/users/server-actions/remove-userinfo-cookies"
-import { useRouter } from "next/navigation"
-import { useEffect } from "react"
+"use client";
+import PageContainer from "@/modules/core/layout/page-container";
+import { removeUserInfoCookiesServerAction } from "@/modules/users/server-actions/remove-userinfo-cookies";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Error({
   error,
   reset,
 }: {
-  error: Error & { digest?: string }
-  reset: () => void
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
-  const { push } = useRouter()
+  const { push } = useRouter();
 
   const handlerNotAuth = async () => {
-    await removeUserInfoCookiesServerAction()
-    push("/koopa")
-  }
+    await removeUserInfoCookiesServerAction();
+    push("/");
+  };
 
   useEffect(() => {
-    if (error.message === "Unauthorized") handlerNotAuth()
-  }, [error])
+    if (error.message === "Unauthorized") handlerNotAuth();
+  }, [error]);
 
   return (
     <PageContainer breadcrumbItems={[]}>
@@ -31,5 +31,5 @@ export default function Error({
         <p>Detalle del error: {error.message}</p>
       </div>
     </PageContainer>
-  )
+  );
 }

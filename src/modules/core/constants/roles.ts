@@ -1,13 +1,13 @@
-import { NavItem } from "../types/components"
+import { NavItem } from "../types/components";
 
 export const Roles = {
   ADMIN: "ADMIN" as const,
   KOOPA_SALES: "KOOPA_SALES" as const,
-}
+};
 export const roleLabelForUser = {
   [Roles.ADMIN]: "Admin",
   [Roles.KOOPA_SALES]: "Ventas",
-}
+};
 export const RolesByRoutes = {
   Dashboard: {
     route: "/koopa/dashboard",
@@ -60,10 +60,10 @@ export const RolesByRoutes = {
   Users: {
     route: "/koopa/dashboard/users",
     apiRoute: "/api/v1/users",
-    roles: [Roles.ADMIN, Roles.KOOPA_SALES],
+    roles: [Roles.ADMIN],
     methods: undefined,
   },
-}
+};
 export const navItemsForUser = (role: TRoles): NavItem[][] => [
   [
     {
@@ -125,6 +125,13 @@ export const navItemsForUser = (role: TRoles): NavItem[][] => [
   ],
   [
     {
+      title: "Gestión de Usuarios",
+      href: RolesByRoutes.Users.route,
+      icon: "employee",
+      label: "users",
+      roles: [Roles.ADMIN],
+    },
+    {
       title: "Perfil",
       href: "/koopa/dashboard/profile",
       icon: "user",
@@ -139,6 +146,6 @@ export const navItemsForUser = (role: TRoles): NavItem[][] => [
       roles: Object.values(Roles),
     },
   ],
-]
+];
 
-export type TRoles = keyof typeof Roles
+export type TRoles = keyof typeof Roles;

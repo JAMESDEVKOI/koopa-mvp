@@ -19,6 +19,8 @@ model User {
   name      String?
   email     String?  @unique
   password  String?
+  phone     String?  // Teléfono de contacto
+  avatar    String?  // URL de foto de perfil
   role      Role
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

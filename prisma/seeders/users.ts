@@ -5,5 +5,8 @@ export const usersSeeder = [
     email: "admin@koopa.com",
     password: "kooparoot",
     name: "admin",
+    phone: "1234567890",
+    avatar: "https://via.placeholder.com/150",
+    createdAt: new Date(),
   },
-]
+];
